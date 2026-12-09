@@ -4,8 +4,8 @@ extern int	ft_printf_basic_test(void);
 extern int	ft_printf_null_fmt_test(void);
 extern int	ft_printf_char_test(void);
 extern int	ft_printf_str_test(void);
-// extern int	ft_printf_ptr_test(void);
-// extern int	ft_printf_format_test(void);
+extern int	ft_printf_ptr_test(void);
+extern int	ft_printf_format_test(void);
 
 int	test_ft_printf_launcher(void)
 {
@@ -22,6 +22,8 @@ int	test_ft_printf_launcher(void)
 		"NULL format test", ft_printf_null_fmt_test, ERRSEGV);
 	error |= add_test(test_unit, "Char test", ft_printf_char_test);
 	error |= add_test(test_unit, "String test", ft_printf_str_test);
+	error |= add_test(test_unit, "Pointer test", ft_printf_ptr_test);
+	error |= add_test(test_unit, "Format test", ft_printf_format_test);
 	if (error)
 		return (free_unit(&test_unit), -1);
 	return (launch_unit(&test_unit));

@@ -18,6 +18,8 @@ SRCS += $(addprefix ft_printf/, \
 	02_null \
 	03_char \
 	04_string \
+	05_ptr \
+	06_format \
 )
 BINS := $(SRCS:%=%.o)
 LIBUNITDIR := ../framework
