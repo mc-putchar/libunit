@@ -58,6 +58,7 @@ int	add_test_expect(t_unit *unit, char const *test_name, \
 	test->status = INIT;
 	test->expect = expected;
 	test->next = NULL;
+	test->compare = NULL;
 	if (unit->tests)
 	{
 		last = unit->tests;

@@ -68,11 +68,11 @@ int	execute_test_unit(t_unit *unit)
 		else
 		{
 			output_prerun(unit->func_name, test);
-			handle_log(unit->log, unit->pipe);
-			result = wait_for_test(test);
+			result = handle_log(unit->log, unit->pipe, test->compare) \
+				+ wait_for_test(test);
 			if (!result)
 				++unit->passed;
-			output_result(test);
+			output_result(test, result);
 		}
 		test = test->next;
 	}
@@ -117,6 +117,7 @@ void	free_unit(t_unit **unit)
 	{
 		next = node->next;
 		free((void *)(node->name));
+		free(node->compare);
 		free(node);
 		node = next;
 	}

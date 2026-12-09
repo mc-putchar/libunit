@@ -66,16 +66,22 @@ int	exec_test(t_test *test, unsigned int timeout)
 	return (pfd[0]);
 }
 
-void	output_result(t_test *test)
+void	output_result(t_test *test, int result)
 {
 	if (COLOR_PRINT)
 	{
-		if (test->status == test->expect)
+		if (test->status == test->expect && !result)
 			(void)printf("%s", GRN);
 		else
 			(void)printf("%s", RED);
 		(void)printf("[%s]%s\n", g_status_name[test->status], CLR);
+		if (result && test->compare)
+			printf("Expected: %s\n", test->compare);
 	}
 	else
+	{
 		(void)printf("[%s]\n", g_status_name[test->status]);
+		if (result && test->compare)
+			printf("Expected: %s\n", test->compare);
+	}
 }
