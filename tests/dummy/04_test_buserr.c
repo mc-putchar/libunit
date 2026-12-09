@@ -1,23 +1,35 @@
 #include <stdlib.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <sys/mman.h>
+#include <unistd.h>
 
-#if defined(__GNUC__)
-# if defined(__i386__)
-	# define ENABLE_MEMALIGN	"pushf\norl $0x40000,(%esp)\npopf"
-# elif defined(__x86_64__)
-	# define ENABLE_MEMALIGN	"pushf\norl $0x40000,(%rsp)\npopf"
-# endif
-#endif
+static char *const	path = "/tmp/bus_test_XXXXXX";
 
-int	test_buserr(void)
-{
-	char	*p;
-	int		*i;
+void test_buserr(void) {
+	int						fd;
+	long					page_size;
+	volatile unsigned char	*map;
+	volatile unsigned char	val;
 
-	__asm__(ENABLE_MEMALIGN);
-	p = malloc(sizeof(int) + 1);
-	i = (int *)(++p);
-	*i = 0;
-	if (*p)
-		return (0);
-	return (-1);
+	fd = mkstemp(path);
+	if (fd < 0) {
+		perror("mkstemp");
+		return;
+	}
+	unlink(path);
+	page_size = sysconf(_SC_PAGESIZE);
+	if (page_size <= 0) {
+		page_size = 4096;
+	}
+	map = mmap(NULL, (size_t)page_size, PROT_READ | PROT_WRITE, \
+		MAP_SHARED, fd, 0);
+	close(fd);
+	if (map == MAP_FAILED) {
+		perror("mmap");
+		return;
+	}
+	val = map[0];
+	(void)val;
+	munmap((void *)map, (size_t)page_size);
 }
